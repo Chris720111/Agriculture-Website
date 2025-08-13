@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Payment</title>
+</head>
+<body style="background-color:green; font-family:Roboto,sans-serif;">
+
+  <div style="max-width:500px;margin:auto;background:white;padding:20px;border-radius:10px;">
+    <h2 style="text-align:center;">Payment Information</h2>
+
+    <p id="orderDetails" style="font-weight:bold; color:#333;"></p>
+
+    <label>Full Name:</label>
+    <input type="text" id="fullname" style="width:100%;padding:8px;"><br><br>
+
+    <label>Email:</label>
+    <input type="email" id="email" style="width:100%;padding:8px;"><br><br>
+
+    <label>Credit Card Number:</label>
+    <input type="text" id="card" style="width:100%;padding:8px;"><br><br>
+
+    <label>Expiry Date:</label>
+    <input type="month" id="expiry" style="width:100%;padding:8px;"><br><br>
+
+    <label>CVV:</label>
+    <input type="password" id="cvv" style="width:100%;padding:8px;"><br><br>
+
+    <button onclick="submitOrder()" style="background:green;color:white;width:100%;padding:10px;border:none;border-radius:5px;">Pay Now</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZxqYrBVf9BQLf1ir3IvEXGI2vEayEZ4g",
+      authDomain: "servicestore-d52e0.firebaseapp.com",
+      projectId: "servicestore-d52e0",
+      storageBucket: "servicestore-d52e0.firebasestorage.app",
+      messagingSenderId: "911001870732",
+      appId: "1:911001870732:web:3f9d37c8c307903a8af6a9"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("product") || "Unknown Product";
+    const price = parseFloat(params.get("price")) || 0;
+    const quantity = parseInt(params.get("quantity")) || 1;
+    const total = price * quantity;
+
+    document.getElementById("orderDetails").innerText =
+      `Product: ${product} | Quantity: ${quantity} | Total: ₵${total}`;
+
+  
+    function submitOrder() {
+      const fullname = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!fullname || !email) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      db.collection("orders").add({
+        fullname: fullname,
+        email: email,
+        product: product,
+        quantity: quantity,
+        total: total,
+        date: new Date().toISOString()
+      }).then(() => {
+        alert("Order placed successfully!");
+        window.location.href = "final.html";
+      }).catch(err => {
+        console.error("Error saving order: ", err);
+        alert("There was an error. Please try again.");
+      });
+    }
+  </script>
+</body>
+</html>

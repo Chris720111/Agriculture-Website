@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buy Livestock</title>
+</head>
+<body style="background: url('Background.png') no-repeat center center fixed; background-size: cover; font-family: Roboto, sans-serif; color: rgb(32, 53, 2);">
+  <div style="margin: 2rem; background-color: green; padding: 2rem; border-radius: 12px;">
+    <h2 style="text-align:center;">Buy Livestock</h2>
+
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="images/goat.png" alt="Goat" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Goat</h3>
+      <p>₵250 per animal</p>
+      <form method="POST" action="payment.html">
+        <input type="hidden" name="product" value="Goat">
+        <input type="hidden" name="price" value="250">
+        <label>Quantity (animals):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>
+
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="duck.png" alt="Duck" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Ducks</h3>
+      <p>₵60 per duck</p>
+      <form method="POST" action="payment.html">
+        <input type="hidden" name="product" value="Ducks">
+        <input type="hidden" name="price" value="60">
+        <label>Quantity (ducks):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>
+
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="cattle.png" alt="Cattle" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Cattle</h3>
+      <p>₵1200 per cow</p>
+      <form method="POST" action="payment.html">
+        <input type="hidden" name="product" value="Cattle">
+        <input type="hidden" name="price" value="1200">
+        <label>Quantity (cattle):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="sheep.png" alt="Sheep" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Sheep</h3>
+      <p>₵900 per sheep</p>
+      <form method="POST" action="payment.html">
+        <input type="hidden" name="product" value="Sheep">
+        <input type="hidden" name="price" value="900">
+        <label>Quantity (sheep):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="chicken.png" alt="Chicken" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Chickens and Hens</h3>
+      <p>₵200 per chicken and hen</p>
+      <form method="POST" action="payment.html">
+        <input type="hidden" name="product" value="Chickens and Hens">
+        <input type="hidden" name="price" value="200">
+        <label>Quantity (chickens and hens):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>   
+  </div>
+</body>
+</html>

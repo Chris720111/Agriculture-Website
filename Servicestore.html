@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Service Of Farmlink.GH.">
+    <title>Farmlink.GH</title>
+    <style>
+
+       * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background: url('Background.png') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #ffffff;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:  white;
+      backdrop-filter: blur(6px);
+      z-index: -1;
+    }
+
+     header,
+
+    .tell-us-what-you-need,
+
+    header {
+      background-color: green;
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      margin: 1rem;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+  
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+    }
+
+    .logo img {
+        height: 40px;
+        margin-right: 10px;
+    }
+
+    .form {
+      background-color: green;
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #4B2E1D;
+    }
+
+    .search-bar {
+      padding: 0.4rem;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .tell-us-what-you-need {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .tell-us-what-you-need h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: green;
+    }
+
+    .gallery-container {
+      margin: 2rem;
+      background-color: green;
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+  .image-tile-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.image-tile-card {
+  position: relative;
+  width: 180px;
+  height: 270px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.image-tile-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-info-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 0.6rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+  color: white;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.image-info-overlay h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.image-info-overlay p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+
+    .image-tile-card:hover {
+      transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+      box-shadow: 0 12px 24px white;
+    }
+
+.hero-logo {
+      width:100px;
+      height:auto;
+      margin-bottom: 1rem;
+      border-radius: 12px;
+    }
+
+    form {
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    form input, form textarea {
+      padding: 0.8rem;
+      border-radius: 4px;
+      border: none;
+    }
+
+    form button {
+      padding: 0.8rem;
+      background-color: darkgreen;
+      border: none;
+      color: #4B2E1D;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #ffffff;
+    }
+    
+    footer {
+      background-color: green;
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      margin: 1rem;
+      padding: 1rem;
+    }
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .footer-links a,
+    .social-media a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color:white;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover,
+    .social-media a:hover {
+      color: #4B2E1D;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+ <header>
+    <nav>
+      <div class="logo">
+        <img src="logo1.png"
+      alt="Farmlink logo"/>
+      <span>FarmLink.GH</span>
+      </div>
+     <ul class="nav-links">
+ <li><a href="Farmhouse.GH Homepage.html">Home</a></li>
+  <li><a href="#livestock">Livestock</a></li>
+  <li><a href="#crops">Crops</a></li>
+  <li><a href="#processedgoods">Processed Goods</a></li>
+   <li><a href="#farmingtools">Farming Tools</a></li>
+    <li><a href="#agrochemicals">Agrochemicals</a></li>
+    <li><a href="#farmingservices">Farming Services</a></li>
+  <li><a href="tips.html">Tips</a></li>
+</ul>
+
+      <input type="text" placeholder="What Do You Need...." class="search-bar" />
+    </nav>
+  </header>
+  <main>
+  <section class="hero" id="home">
+      <img src="logo2.png"FarmLink Logo">
+      <h1 style="color: green;">Growing Together, Harvesting Prosperity.</h1>
+      <p style="color: green;">From Farm to Family, the Ghanian Way.</p>
+  </main>
+    </section>
+ <main class="gallery-container" id="livestock">
+  <h2 style="text-align:center; color:white; margin-bottom: 1rem;">Livestock</h2>
+
+  <div class="image-tile-cards">
+    <div class="image-tile-card">
+      <a href="livestockbuy.html">
+      <img src="Images/Goat.jpg" alt="Image of Goats">
+      </a>
+      <div class="image-info-overlay">
+        <h4>GOATS</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="livestockbuy.html">
+      <img src="Images/Ducks.jpg" alt="Image of Ducks">
+      </a>
+      <div class="image-info-overlay">
+        <h4>DUCKS</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="livestockbuy.html">
+      <img src="Images/Cattle.jpg" alt="Image of Cattle">
+    </a>
+      <div class="image-info-overlay">
+        <h4>CATTLE</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="livestockbuy.html">
+      <img src="Images/Sheep.jpg" alt="Image of Sheep">
+      </a>
+        <div class="image-info-overlay">
+        <h4>SHEEP</h4>
+      </div>
+    </div>
+
+     <div class="image-tile-card">
+      <a href="livestockbuy.html">
+      <img src="Images/Chickens And Hens.jpg" alt="Image of Chickens">
+      </a>
+      <div class="image-info-overlay">
+        <h4>CHICKENS AND HENS </h4>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="gallery-container" id="crops">
+  <h2 style="text-align:center; color:white; margin-bottom: 1rem;">Crops</h2>
+<div class="image-tile-cards">
+    <div class="image-tile-card">
+      <a href="cropsbuy.html">
+      <img src="Images/Maize.jpg" alt="Image of Maize">
+      </a>
+      <div class="image-info-overlay">
+        <h4>MAIZE</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="cropsbuy.html">
+      <img src="Images/Cocoa.jpg" alt="Image Of COCOA">
+      </a>
+      <div class="image-info-overlay">
+        <h4>COCOA</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="cropsbuy.html">
+      <img src="Images/Tomatoes.jpg" alt="Image of Tomatoes">
+      </a>
+      <div class="image-info-overlay">
+        <h4>TOMATOES</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="cropsbuy.html">
+      <img src="Images/Rice.jpg" alt="Image Of RICE ">
+      </a>
+      <div class="image-info-overlay">
+        <h4>RICE</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="cropsbuy.html">
+      <img src="Images/Cassava.jpg" alt="Image of Cassava">
+      </a>
+      <div class="image-info-overlay">
+        <h4>CASSAVA</h4>
+      </div>
+    </div>
+
+     <div class="image-tile-card">
+      <a href="cropsbuy.html">
+      <img src="Images/Yam.jpg" alt="Image of Yam">
+      </a>
+      <div class="image-info-overlay">
+        <h4>YAM</h4>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="gallery-container" id="processedgoods">
+  <h2 style="text-align:center; color:white; margin-bottom: 1rem;">Processed Goods</h2>
+<div class="image-tile-cards">
+    <div class="image-tile-card">
+      <a href="processedgoodsbuy.html">
+      <img src="Images/Gari.jpg" alt="Image of Gari">
+      </a>
+      <div class="image-info-overlay">
+       <h4>GARI</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="processedgoodsbuy.html">
+      <img src="Images/Palm Oil.jpg" alt="Image of Oil">
+      </a>
+      <div class="image-info-overlay">
+        <h4>PALM OIL</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="processedgoodsbuy.html">
+      <img src="Images/Ground Paste.jpg" alt="Image of Cocoa Liquor">
+      </a>
+      <div class="image-info-overlay">
+         <h4>COCOA LIQUOR</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="processedgoodsbuy.html">
+      <img src="Images/Millet Flour.jpg" alt="Image of Millet Flour">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Millet Flour</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="processedgoodsbuy.html">
+      <img src="Images/Honey.avif" alt="Image of Honey">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Honey</h4>
+      </div>
+    </div>
+
+     <div class="image-tile-card">
+      <a href="processedgoodsbuy.html">
+      <img src="Images/Paste.jpg" alt="Image of Peanut Butter Paste ">
+      </a>
+      <div class="image-info-overlay">
+       <h4>Ground Paste</h4>
+      
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="gallery-container" id="farmingtools">
+  <h2 style="text-align:center; color:white; margin-bottom: 1rem;">Farming Tools</h2>
+<div class="image-tile-cards">
+    <div class="image-tile-card">
+      <a href="buytools.html">
+      <img src="Images/Hoes.jpg" alt="Image of Hoes">
+      </a>
+      <div class="image-info-overlay">
+        <h4>HOES</h4>
+        <p>For tilling</p>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buytools.html">
+      <img src="Images/Sprayer.jpg" alt="Image of a Sprayer">
+      </a>
+      <div class="image-info-overlay">
+        <h4>SPRAYER</h4>
+        <p>Manual pesticide sprayer</p>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buytools.html">
+      <img src="Images/Cutlass.jpeg" alt="Image of a Cutlass">
+      </a>
+      <div class="image-info-overlay">
+        <h4>CUTLASS</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buytools.html">
+      <img src="Images/feed.jpeg" alt="Image of a feed">
+      </a>
+      <div class="image-info-overlay">
+        <h4>FEED</h4>
+        <p>For Poultry or livestock feeding</p>
+      </div>
+    </div>
+
+     <div class="image-tile-card">
+      <a href="buytools.html">
+      <img src="Images/prunning sheers.jpg" alt="Image of a pruning shear">
+      </a>
+      <div class="image-info-overlay">
+        <h4>PRUNING SHEARS</h4>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="gallery-container" id="agrochemicals">
+  <h2 style="text-align:center; color:white; margin-bottom: 1rem;">Agrochemicals</h2>
+<div class="image-tile-cards">
+    <div class="image-tile-card">
+      <a href="buyagrochemicals.html">
+      <img src="Images/Fungicides.jpg" alt="">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Fungicides</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buyagrochemicals.html">
+      <img src="Images/insecticide.jpg" alt="">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Insecticides</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buyagrochemicals.html">
+      <img src="Images/Agrochemicals.jpg" alt="">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Herbicides</h4>
+      </div>
+    </div>
+  </div>
+</main>
+
+<main class="gallery-container" id="farmservices">
+  <h2 style="text-align:center; color:white; margin-bottom: 1rem;">Farm Services</h2>
+<div class="image-tile-cards">
+    <div class="image-tile-card">
+      <a href="buyservices.html">
+      <img src="Images/Tractor services.jpeg" alt="Image of a Tractor">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Tractors For Rent</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buyservices.html">
+      <img src="Images/Irrigation.jpg" alt="Image of people working on irrigation">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Irrigation Installment</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buyservices.html">
+      <img src="Images/Farm Labour.jpeg" alt="">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Farm Labour</h4>
+      </div>
+    </div>
+
+    <div class="image-tile-card">
+      <a href="buyservices.html">
+      <img src="Images/Land Clearing.jpg" alt="">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Land Clearing Services</h4>
+      </div>
+    </div>
+
+     <div class="image-tile-card">
+      <a href="buyservices.html">
+      <img src="Images/Poultry Vaccines.jpg" alt="">
+      </a>
+      <div class="image-info-overlay">
+        <h4>Poultry Vaccines</h4>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="form">
+  <h2>Contact PawPal</h2>
+  <section class="form-section" id="contact">
+      <form action="#" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </div>
+      </form>
+    </section>
+    
+     <footer>
+    
+    <div class="footer-content" id="about">
+      <div class="footer-links">
+        <h2 style="text-align: center; color: white;">Our Mission</h2>
+      <p style="color: white;">Growing Together, Harvesting Prosperity.</p>
+<p>..</p>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+      
+      <div class="social-media">
+        <a href="https://web.facebook.com/?_rdc=1&_rdr#">Facebook</a>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://x.com/">X</a>
+      </div>
+      <p style="color: white;">&copy; 2025 FarmLink.GH All rights reserved.</p>
+    </div>
+  </footer>
+
+
+    </style>
+</head>
+<body>
+    
+</body>
+</html>

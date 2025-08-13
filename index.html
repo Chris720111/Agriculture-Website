@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Welcome To FarmLink.GH.">
+  <title>FarmHouse.GH Welcome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background: url('Background.png') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      color: #f7f1f1;
+      justify-content: center;
+    }
+  
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      backdrop-filter: blur(6px);
+      z-index: -1;
+    }
+
+    header,
+
+    .tell-us-what-you-need,
+    .form-section,
+    footer {
+      background-color: green;
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      margin: 1rem;
+      padding: 1rem;
+    }
+
+    header {
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .logo img {
+        height: 60px;
+        margin-right: 30px;
+    }
+    
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color:#4B2E1D;
+    }
+
+    .search-bar {
+      padding: 0.4rem;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .tell-us-what-you-need {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .tell-us-what-you-need h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: green;
+    }
+
+    .shop-all {
+      display: inline-block;
+      margin-bottom: 2rem;
+      color: #3ea6ff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .shop-all:hover {
+      color: #4B2E1D;
+    }
+
+    .image-tile-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2rem 0;
+    }
+
+    .image-tile-card {
+      width: 180px;
+      height: 220px;
+      background-color: black;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      display: flex;
+      justify-content: flex-start;
+      backdrop-filter: blur(4px);
+    }
+
+    .image-tile-card:hover {
+      transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+      box-shadow: 0 12px 24px white;
+    }
+
+    .image-tile-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+    .image-tile-card:hover img {
+      transform: scale(1.1) rotateZ(2deg);
+    }
+
+    .image-tile-card p {
+      position:absolute;
+      bottom: 0%;
+      width:100%;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+   .farm-store {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background-color:white;
+  color: green;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.farm-store:hover {
+  background-color: green;
+}
+
+
+    .mission {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .mission h2 {
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumbs {
+      background-color: green;
+      padding: 1rem 2rem;
+      font-size: 0.9rem;
+      backdrop-filter: blur(4px);
+      margin: 1rem;
+      border-radius: 8px;
+    }
+
+    .breadcrumbs span {
+      color: white;
+    }
+
+    .breadcrumbs span::after {
+      content: ' > ';
+      padding: 0 5px;
+      color: #aaa;
+    }
+
+    .breadcrumbs span:last-child::after {
+      content: '';
+    }
+
+    .hero-logo {
+      width:100px;
+      height:auto;
+      margin-bottom: 1rem;
+      border-radius: 12px;
+    }
+
+    form {
+      padding: 2rem;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    form input, form textarea {
+      padding: 0.8rem;
+      border-radius: 4px;
+      border: none;
+    }
+
+    form button {
+      padding: 0.8rem;
+      background-color: darkgreen;
+      border: none;
+      color:#4B2E1D;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background-color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      color: #ffffff;
+      padding: 2rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .footer-links a,
+    .social-media a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: #ffffff;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover,
+    .social-media a:hover {
+      color: #4B2E1D;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="logo1.png"
+      alt="Farmlink logo"/>
+      <span>FarmLink.GH</span>
+      </div>
+     <ul class="nav-links">
+  <li><a href="#home">Home</a></li>
+  <li><a href="#Service">Service</a></li>
+  <li><a href="Login.html">Contact</a></li>
+  <li><a href="#signup">Sign up</a></li>
+  <li><a href="Login.html">Log in</a></li>
+  <li><a href="#about">About</a></li>
+</ul>
+
+      <input type="text" placeholder="Tell Us What You Need..." class="search-bar" />
+    </nav>
+  </header>
+
+  <div class="breadcrumbs">
+    <span>Connecting Farmers to you</span>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <img src="logo2.png"FarmLink Logo">
+      <h1 style="color: green;">Growing Together, Harvesting Prosperity.</h1>
+      <p style="color: green;">From Farm to Family, the Ghanian Way.</p>
+    </section>
+
+   <section class="tell-us-what-you-need" id="pets">
+  <h2>Tell Us What You Need</h2>
+  <a href="Farmhouse.GH Loginpage.GH Loginpage.html" class="farm-store">Log in</a>
+
+  <div class="image-tile-cards">
+    <div class="image-tile-card"> <a href="Farmhouse.GH Loginpage.GH Loginpage.html"> <img src="Images/Goat.jpg" alt="Livestock"></a><p>Livestock</p></div>
+    <div class="image-tile-card"><a href="Farmhouse.GH Loginpage.GH Loginpage.html"><img src="Images/Crops.jpg"alt="Crops"></a><p>Crops</p></div>
+    <div class="image-tile-card"><a href="Farmhouse.GH Loginpage.GH Loginpage.html"><img src="Images/Processed Goods.jpg"alt="Processed Goods"></a><p>Processed Goods</p></div>
+    <div class="image-tile-card"><a href="Farmhouse.GH Loginpage.GH Loginpage.html"><img src="Images/Hoes.jpg"alt="Farming Tools"></a><p>Farming Tools</p></div>
+    <div class="image-tile-card"><a href="Farmhouse.GH Loginpage.GH Loginpage.html"><img src="Images/Agrochemicals.jpg"alt="Agrochemicals"></a><p>Agrochemicals</p></div>
+    <div class="image-tile-card"><a href="Farmhouse.GH Loginpage.GH Loginpage.html"><img src="Images/Farm Services.jpg"alt="Farm Services"></a><p>Farm Services</p></div>
+  </div>
+</section>
+
+
+  <section class="form-section" id="signup">
+  <form onsubmit="signupUser(); return false;">
+    <h2 style="color: white;">Sign Up With FarmLink</h2>
+
+    <input type="text" id="name" placeholder="Your Name" required />
+    <input type="email" id="email" placeholder="Your Email" required />
+    <input type="password" id="password" placeholder="Your Password" required />
+    <input type="password" id="confirm_password" placeholder="Confirm Your Password" required />
+
+    <button type="submit">Sign Up With Us</button>
+
+    <p>Signing up means you have accepted our 
+      <a href="Terms.html">Terms of Service</a> and 
+      <a href="Privacy.html">Privacy Policy</a>.
+    </p>
+    <p>Already have an account? <a href="Farmhouse.GH Loginpage.GH Loginpage.html">Log In</a></p>
+  </form>
+</section>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCZxqYrBVf9BQLf1ir3IvEXGI2vEayEZ4g",
+    authDomain: "servicestore-d52e0.firebaseapp.com",
+    projectId: "servicestore-d52e0",
+    storageBucket: "servicestore-d52e0.firebasestorage.app",
+    messagingSenderId: "911001870732",
+    appId: "1:911001870732:web:3f9d37c8c307903a8af6a9"
+  };
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  function signupUser() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm_password").value;
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match");
+      return;
+    }
+
+    auth.createUserWithEmailAndPassword(email, password)
+      .then(userCredential => {
+        alert("Account created successfully!");
+        window.location.href = "servicestore.html"; // Redirect to store
+      })
+      .catch(error => {
+        alert(error.message);
+      });
+  }
+</script>
+    
+  </main>
+  <footer>
+    
+    <div class="footer-content" id="about">
+      <div class="footer-links">
+        <h2>Our Mission</h2>
+      <p>Growing Together, Harvesting Prosperity.</p>
+<p>..</p>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+      
+      <div class="social-media">
+        <a href="https://web.facebook.com/?_rdc=1&_rdr#">Facebook</a>
+        <a href="https://www.instagram.com/">Instagram</a>
+        <a href="https://x.com/">X</a>
+      </div>
+      <p>&copy; 2025 FarmLinkgh. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
+

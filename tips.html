@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Farm Tips</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #ffffff; margin: 0; padding: 0; }
+    header { background: #2E7D32; color: white; padding: 15px; text-align: center; }
+    .category { background: white; margin: 20px; padding: 15px; border-radius: 8px; }
+    h2 { color: #2E7D32; }
+    .tip { background: #E8F5E9; padding: 8px; border-radius: 5px; margin: 5px 0; }
+    .comment-box { margin-top: 15px; }
+    textarea { width: 100%; height: 60px; padding: 5px; }
+    button { background: #2E7D32; color: white; padding: 8px 15px; border: none; cursor: pointer; border-radius: 4px; }
+    .comment { background: #fff; margin-top: 10px; padding: 8px; border-radius: 5px; }
+    .reply { margin-left: 20px; background: #E8F5E9; padding: 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="logo2.png" alt="FarmLink Logo" style="height:50px; vertical-align:middle;" width="70px" height="90px">
+  <h1>FarmLink.GH</h1>
+  <p>Your trusted source for farming tips and advice</p>
+</header>
+
+<div class="category">
+  <h2>Crops</h2>
+  <div class="tip">Maize: Plant in sunny, well-drained soil. Space well to avoid competition. Fertilize twice — after sprouting and before tasseling. Watch for pests like fall armyworm. Harvest when husks are dry and kernels are hard.</div>
+  <div class="tip">Cocoa: Plant in rich soil with shade when young. Prune to let air through. Harvest only ripe pods, ferment 5 to 7 days, and sun-dry slowly for good flavor.</div>
+  <div class="tip">Tomatoes:Stake early so fruits don’t touch soil. Water at the base, not on leaves. Avoid too much nitrogen. Rotate crops to prevent disease.</div>
+  <div class="tip">Rice: Flood fields to control weeds. Drain before harvest. Use resistant varieties to avoid pests. Harvest when grains are firm and golden.</div>
+  <div class="tip">Cassava: Harvest roots after 6-12 months. Store in cool, dry place. Peel and cook before eating to remove toxins.</div>
+  <div class="tip">Yams: Plant in well-drained soil. Use stakes to support vines. Harvest when leaves turn yellow. Cure in shade for a week before storage.</div>
+  <div class="comment-box">
+    <textarea id="cropsComment" placeholder="Add a comment..."></textarea>
+    <button onclick="postComment('crops')">Post Comment</button>
+    <div id="cropsComments"></div>
+  </div>
+</div>
+
+<div class="category">
+  <h2>Agrochemicals</h2>
+  <div class="tip">Insecticides: Apply when pest numbers are high enough to damage crops. Target pests directly and avoid spraying during flowering to protect pollinators. Use protective clothing.</div>
+  <div class="tip">Insecticides: Apply when pest numbers are high enough to damage crops. Target pests directly and avoid spraying during flowering to protect pollinators. Use protective clothing.</div>
+  <div class="tip">Herbicides: Apply on young weeds before they set seed. Choose selective herbicides for crops or non-selective for land clearing. Avoid spraying on windy days to prevent drift.</div>
+
+  <div class="comment-box">
+    <textarea id="livestockComment" placeholder="Add a comment..."></textarea>
+    <button onclick="postComment('livestock')">Post Comment</button>
+    <div id="livestockComments"></div>
+  </div>
+</div>
+
+<div class="category">
+  <h2>Livestock</h2>
+  <div class="tip">Goats: Give them clean water, dry shelter, and space to roam. Feed with grasses, leaves, and supplements. Deworm regularly and vaccinate.</div>
+  <div class="tip">Ducks: Provide clean water for drinking and swimming. Feed with grains and greens. Protect from predators at night.</div>
+  <div class="tip">Cattle: Keep in spacious, clean pens. Provide quality pasture, salt licks, and plenty of water. Vaccinate and check for ticks.</div>
+  <div class="tip">Sheep: Feed with hay, grains, and minerals. Keep them dry and sheltered from rain. Watch for signs of illness like coughing or limping.</div>
+
+Chris, [8/10/2025 2:53 AM]
+<div class="tip">Chickens/Hens:Provide clean water, balanced feed, and nesting boxes. Keep them safe from predators. Collect eggs daily to prevent breakage.</div>
+  <div class="comment-box">
+    <textarea id="processedComment" placeholder="Add a comment..."></textarea>
+    <button onclick="postComment('processed')">Post Comment</button>
+    <div id="processedComments"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCZxqYrBVf9BQLf1ir3IvEXGI2vEayEZ4g",
+    authDomain: "servicestore-d52e0.firebaseapp.com",
+    projectId: "servicestore-d52e0",
+    storageBucket: "servicestore-d52e0.firebasestorage.app",
+    messagingSenderId: "911001870732",
+    appId: "1:911001870732:web:3f9d37c8c307903a8af6a9"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // Post a comment
+  function postComment(category) {
+    const textarea = document.getElementById(category + "Comment");
+    const text = textarea.value.trim();
+    if (!text) return alert("Please write something.");
+    const username = prompt("Enter your name:");
+    db.collection("comments").add({
+      category: category,
+      username: username,
+      text: text,
+      time: new Date().toLocaleString(),
+      replies: []
+    }).then(() => {
+      textarea.value = "";
+      loadComments();
+    });
+  }
+
+  // Reply to a comment
+  function replyToComment(id) {
+    const reply = prompt("Enter your reply:");
+    if (!reply) return;
+    db.collection("comments").doc(id).update({
+      replies: firebase.firestore.FieldValue.arrayUnion({
+        text: reply,
+        time: new Date().toLocaleString()
+      })
+    }).then(loadComments);
+  }
+
+  // Load comments
+  function loadComments() {
+    ["crops", "livestock", "processed"].forEach(category => {
+      db.collection("comments").where("category", "==", category)
+        .orderBy("time", "desc").get().then(snapshot => {
+          const container = document.getElementById(category + "Comments");
+          container.innerHTML = "";
+          snapshot.forEach(doc => {
+            const data = doc.data();
+            const div = document.createElement("div");
+            div.className = "comment";
+            div.innerHTML = `<b>${data.username}</b> (${data.time}): ${data.text}
+              <button onclick="replyToComment('${doc.id}')">Reply</button>`;
+            if (data.replies) {
+              data.replies.forEach(r => {
+                const replyDiv = document.createElement("div");
+                replyDiv.className = "reply";
+                replyDiv.textContent = `${r.time}: ${r.text}`;
+                div.appendChild(replyDiv);
+              });
+            }
+            container.appendChild(div);
+          });
+        });
+    });
+  }
+
+  loadComments();
+</script>
+
+</body>
+</html>

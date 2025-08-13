@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Buy Agrochemicals</title>
+</head>
+<body style="background: url('Background.png') no-repeat center center fixed; background-size: cover; font-family: Roboto, sans-serif; color: rgb(32, 53, 2);">
+  <div style="margin: 2rem; background-color: green; padding: 2rem; border-radius: 12px;">
+    <h2 style="text-align:center;">Buy Farming Tools</h2>
+
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="Images/Fungicides.jpg" alt="Cutlass" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Fungicides</h3>
+      <p>₵150 per bottle</p>
+      <form method="GET" action="payment.html">
+        <input type="hidden" name="product" value="Fungicides">
+        <input type="hidden" name="price" value="150">
+        <label>Quantity (bottle):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>
+
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="Images/insecticide.jpg" alt="Sprayer" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Insecticides</h3>
+      <p>₵185 per bottle</p>
+      <form method="GET" action="payment.html">
+        <input type="hidden" name="product" value="Insecticides">
+        <input type="hidden" name="price" value="185">
+        <label>Quantity (bottle):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>
+
+    <div style="max-width: 300px; margin: 1rem auto; background: white; border-radius: 12px; padding: 1rem;">
+      <img src="Images/Agrochemicals.jpg" alt="Hoe" style="width:100%; height:150px; object-fit:cover; border-radius:8px;">
+      <h3>Herbicides</h3>
+      <p>₵150 cedis per bottle</p>
+      <form method="GET" action="payment.html">
+        <input type="hidden" name="product" value="Herbicides">
+        <input type="hidden" name="price" value="150">
+        <label>Quantity (bottle):</label><br>
+        <input type="number" name="quantity" min="1" required style="padding: 0.5rem;"><br><br>
+        <button type="submit" style="background-color:green;color:white;padding:0.6rem 1.2rem;border:none;border-radius:5px;">Buy Now</button>
+      </form>
+    </div>
